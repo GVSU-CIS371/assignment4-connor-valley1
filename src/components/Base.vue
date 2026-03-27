@@ -1,8 +1,18 @@
 <template>
-  <div class="baseBeverage"></div>
+  <div class="baseBeverage" :style="{ backgroundColor: baseColor}"></div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { computed } from "vue";
+  import { useBeverageStore } from "../stores/beverageStore";
+
+  const store = useBeverageStore();
+
+  const baseColor = computed(() => {
+    const selectedBase =  store.bases.find((b) => b.id === store.currentBase);
+    return selectedBase!.color;
+  });
+</script>
 
 <style scoped>
 .baseBeverage {

@@ -1,10 +1,20 @@
 <template>
-  <div class="froth">
-    <div v-for=" in 5" class="foam"></div>
+  <div class="froth carafe">
+    <div v-for="n in 5" :key="n" class="foam carafe" :style="{ backgroundColor: foamColor }"></div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  import { computed } from "vue";
+  import { useBeverageStore } from "../stores/beverageStore";
+
+  const store = useBeverageStore();
+
+  const foamColor = computed(() => {
+    const selectedFoam = store.creamers.find((c) => c.id === store.currentCreamer);
+    return selectedFoam!.color;
+  });
+</script>
 <style lang="scss" scoped>
 .froth {
   overflow: visible;

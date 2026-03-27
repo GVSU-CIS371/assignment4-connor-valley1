@@ -6,27 +6,88 @@
         <template v-for="temp in beverageStore.temps" :key="temp">
           <label>
             <input
-              type="radio"
-              name="temperature"
-              :id="`r${temp}`"
-              :value="temp"
-              v-model="beverageStore.currentTemp"
+                type="radio"
+                name="temperature"
+                :id="`r${temp}`"
+                :value="temp"
+                v-model="beverageStore.currentTemp"
             />
             {{ temp }}
           </label>
         </template>
       </li>
+      <li>
+        <template v-for="base in beverageStore.bases" :key="base">
+          <label>
+            <input
+                type="radio"
+                name="base"
+                :id="base.id"
+                :value="base.id"
+                v-model="beverageStore.currentBase"
+            />
+            {{ base.name }}
+          </label>
+        </template>
+      </li>
+      <li>
+        <template v-for="creamer in beverageStore.creamers" :key="creamer">
+          <label>
+            <input
+                type="radio"
+                name="creamer"
+                :id="creamer.id"
+                :value="creamer.id"
+                v-model="beverageStore.currentCreamer"
+            />
+            {{ creamer.name }}
+          </label>
+        </template>
+      </li>
+      <li>
+        <template v-for="syrup in beverageStore.syrups" :key="syrup">
+          <label>
+            <input
+                type="radio"
+                name="syrup"
+                :id="syrup.id"
+                :value="syrup.id"
+                v-model="beverageStore.currentSyrup"
+            />
+            {{ syrup.name }}
+          </label>
+        </template>
+      </li>
     </ul>
-    <input type="text" placeholder="Beverage Name" />
-    <button>🍺 Make Beverage</button>
+    <input type="text" placeholder="Beverage Name" v-model="beverageName"/>
+    <button @click="handleMakeBeverage">🍺 Make Beverage</button>
   </div>
-  <div id="beverage-container" style="margin-top: 20px"></div>
+  <div id="beverage-container" style="margin-top: 20px">
+    <h3>Saved Beverages</h3>
+    <button
+      v-for="bev in beverageStore.savedBeverages"
+      :key="bev.name"
+      @click="beverageStore.showBeverage(bev)"
+    >
+      {{ bev.name }}
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import Beverage from "./components/Beverage.vue";
 import { useBeverageStore } from "./stores/beverageStore";
 const beverageStore = useBeverageStore();
+
+const beverageName = ref("");
+
+function handleMakeBeverage() {
+  if (beverageName.value.trim()) {
+    beverageStore.makeBeverage(beverageName.value);
+    beverageName.value = "";
+  }
+}
 </script>
 
 <style lang="scss">
